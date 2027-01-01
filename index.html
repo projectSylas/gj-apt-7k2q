@@ -221,6 +221,30 @@ h2.flash{animation:qflash 1.2s ease-out}
 .qnav a.qsw{font-size:14px;font-weight:700;padding:9px 14px;border-radius:999px;background:var(--accent);color:var(--bg);text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 @media (max-width:560px){.qnav a.qsw{font-size:13px;padding:8px 12px}}
 .tt.ov td.ag b{font-size:16px;font-weight:700}.tt.ov td.ag .agn{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:7px;font-size:11px;font-weight:600;background:var(--okbg);color:var(--ok);vertical-align:2px}
+
+.filters .vpbtn{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+.filters .vpbtn[aria-expanded=true]{background:var(--ok);color:var(--bg)}
+#vp{position:fixed;left:50%;transform:translateX(-50%);z-index:6;width:min(720px,calc(100vw - 16px));max-height:calc(100vh - 90px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.28);padding:14px 16px 12px}
+#vp[hidden]{display:none}
+#vp h3{margin:0 0 2px;font-size:13px;font-weight:600;color:var(--sub)}
+#vp .vg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin:6px 0 12px}
+#vp label{display:block;font-size:13px;color:var(--sub)}
+#vp select{display:block;width:100%;margin-top:4px;font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#vp .vf{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
+#vp .vf output{flex:1 1 auto;font-size:14px;font-weight:600}
+#vp .vf button{font:inherit;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+#vp .vf button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (max-width:520px){#vp .vg{grid-template-columns:1fr}}
+#vpState{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--okbg);color:var(--ok);font-size:14px}
+#vpState[hidden]{display:none}
+#vpState button{font:inherit;font-size:13px;margin-left:8px;padding:2px 10px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+#vpEmpty{margin:24px 0;padding:22px 16px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--sub)}
+#vpEmpty[hidden]{display:none}
+.tt.ov th.srt{cursor:pointer;user-select:none;white-space:nowrap}
+.tt.ov th.srt:hover{color:var(--accent)}
+.tt.ov th.srt::after{content:'↕';margin-left:4px;font-size:11px;opacity:.45}
+.tt.ov th.srt[aria-sort=ascending]::after{content:'▲';opacity:1;color:var(--accent)}
+.tt.ov th.srt[aria-sort=descending]::after{content:'▼';opacity:1;color:var(--accent)}
 </style></head><body><main>
 <nav class="tabs" aria-label="매매·전세 전환"><a href="./" aria-current="page">매매 <small>3억~5억</small></a><a href="jeonse.html">전세 <small>2억~3억대</small></a></nav>
 <h1>광주 운암동·인근 매매 매물 사진·시세 정리</h1>
@@ -240,7 +264,7 @@ h2.flash{animation:qflash 1.2s ease-out}
 <div class="filters" role="group" aria-label="매물 걸러 보기">
 <button data-f="all" aria-pressed="true">전체</button><button data-f="now" aria-pressed="false">즉시 입주 가능</button><button data-f="vacant" aria-pressed="false">공실 표기</button><button data-f="actual" aria-pressed="false">실매물 확인</button><button data-f="photo" aria-pressed="false">실내 사진 있음</button><button data-f="zigbang" aria-pressed="false">직방만</button><button data-f="dabang" aria-pressed="false">다방만</button><button data-f="hanbang" aria-pressed="false">한방만</button><button data-f="sarangbang" aria-pressed="false">사랑방만</button><button data-f="kb" aria-pressed="false">KB만</button><button data-f="risk" aria-pressed="false">위험·주의 표시 있음</button><button data-f="clean" aria-pressed="false">위험·주의 표시 없음</button>
 </div>
-<section id="overview"><header class="dj"><h2>단지 한눈에</h2><p class="meta">단지 이름을 누르면 그 단지 매물로 바로 갑니다. "서영대까지"는 운암동 서영대학교(광주캠퍼스)에서 차로 걸리는 시간(막히지 않을 때 기준), 걸어서 걸리는 시간, 직선거리입니다. "연식"은 준공한 지 몇 년 됐는지이고, 3년이 안 됐으면 신축으로 표시했습니다. 색 표시에 마우스를 올리면(휴대폰은 누르면) 이유와 물어볼 것이 나옵니다.</p></header><div class="tw"><table class="tt wide ov"><thead><tr><th>단지</th><th>연식</th><th>서영대까지</th><th>매물</th><th>호가</th><th>월 상환</th><th>2026년 실거래 중위</th><th>고점 대비</th><th class="l">위험·주의</th></tr></thead><tbody><tr><th scope="row"><span class="nm">중외공원 모아미래도</span><small>북구 운암동 · 508세대</small></th><td class="ag"><b>4년</b><small>2022년 4월 준공</small></td><td>차로 3분<small>도보 21분 · 직선 1.2km 북동쪽</small></td><td>42건</td><td>4억 3,500만~4억 9,000만</td><td class="js-payr" data-min="43500" data-max="49000">약 89만~112만</td><td>4.35억<small>31건</small></td><td>-4.6%</td><td class="l"><span class="rk r-high">위험 매물 3</span><span class="rk r-mid">주의 매물 17</span><span class="rk r-mid" title="지역주택조합 사업(광주운암동지역주택조합)
+<section id="overview"><header class="dj"><h2>단지 한눈에</h2><p class="meta">단지 이름을 누르면 그 단지 매물로 바로 갑니다. "서영대까지"는 운암동 서영대학교(광주캠퍼스)에서 차로 걸리는 시간(막히지 않을 때 기준), 걸어서 걸리는 시간, 직선거리입니다. 표 머리글(연식·서영대까지·매물 등)을 누르면 그 기준으로 정렬되고, 맨 위 "정렬·필터"에서 거리·연식·가격으로 걸러 볼 수 있습니다. "연식"은 준공한 지 몇 년 됐는지이고, 3년이 안 됐으면 신축으로 표시했습니다. 색 표시에 마우스를 올리면(휴대폰은 누르면) 이유와 물어볼 것이 나옵니다.</p></header><div class="tw"><table class="tt wide ov"><thead><tr><th>단지</th><th>연식</th><th>서영대까지</th><th>매물</th><th>호가</th><th>월 상환</th><th>2026년 실거래 중위</th><th>고점 대비</th><th class="l">위험·주의</th></tr></thead><tbody><tr><th scope="row"><span class="nm">중외공원 모아미래도</span><small>북구 운암동 · 508세대</small></th><td class="ag"><b>4년</b><small>2022년 4월 준공</small></td><td>차로 3분<small>도보 21분 · 직선 1.2km 북동쪽</small></td><td>42건</td><td>4억 3,500만~4억 9,000만</td><td class="js-payr" data-min="43500" data-max="49000">약 89만~112만</td><td>4.35억<small>31건</small></td><td>-4.6%</td><td class="l"><span class="rk r-high">위험 매물 3</span><span class="rk r-mid">주의 매물 17</span><span class="rk r-mid" title="지역주택조합 사업(광주운암동지역주택조합)
 같은 생활권에 2026년 운암자이포레나 퍼스티체 3,214세대·중외공원 힐스테이트 1,466세대 입주">단지 신호 2</span></td></tr><tr><th scope="row"><span class="nm">금남로 대광로제비앙</span><small>북구 유동 · 519세대</small></th><td class="ag"><b>4년</b><small>2022년 2월 준공</small></td><td>차로 9분<small>도보 1시간 · 직선 3.6km 남동쪽</small></td><td>114건</td><td>3억 9,000만~5억</td><td class="js-payr" data-min="39000" data-max="50000">약 71만~116만</td><td>4.2억<small>35건</small></td><td>-4.5%</td><td class="l"><span class="rk r-high">위험 매물 9</span><span class="rk r-mid">주의 매물 61</span><span class="rk r-mid" title="이 조건 매물만 약 87건(세대수의 17%)">단지 신호 1</span></td></tr><tr><th scope="row"><span class="nm">전남대 모아미래도 에듀파크</span><small>북구 중흥동 · 199세대</small></th><td class="ag"><b>3년</b><small>2023년 12월 준공</small></td><td>차로 10분<small>도보 1시간 11분 · 직선 4.4km 동쪽</small></td><td>20건</td><td>3억 7,000만~4억 4,000만</td><td class="js-payr" data-min="37000" data-max="44000">약 63만~91만</td><td>–<small>1건</small></td><td>–</td><td class="l"><span class="rk r-high">위험 매물 2</span><span class="rk r-mid">주의 매물 1</span><span class="rk r-mid" title="소규모 단지(199세대)
 2026년 같은 면적 거래 1건
 이 조건 매물만 약 19건(세대수의 10%)">단지 신호 3</span></td></tr><tr><th scope="row"><span class="nm">프라임시티 서희스타힐스</span><small>북구 용두동 · 414세대</small></th><td class="ag"><b>2년</b><span class="agn">신축</span><small>2024년 7월 준공</small></td><td>차로 9분<small>도보 1시간 12분 · 직선 4.5km 북쪽</small></td><td>35건</td><td>4억 2,500만~5억</td><td class="js-payr" data-min="42500" data-max="50000">약 86만~116만</td><td>4.54억<small>10건</small></td><td>–</td><td class="l"><span class="rk r-high">위험 매물 1</span><span class="rk r-mid">주의 매물 3</span><span class="rk r-mid" title="지역주택조합 사업(프라임시티 지역주택조합)">단지 신호 1</span></td></tr><tr><th scope="row"><span class="nm">센트럴시티 서희스타힐스</span><small>북구 용두동 · 402세대</small></th><td class="ag"><b>2년</b><span class="agn">신축</span><small>2024년 4월 준공</small></td><td>차로 10분<small>도보 1시간 14분 · 직선 4.4km 북쪽</small></td><td>46건</td><td>3억 7,000만~5억</td><td class="js-payr" data-min="37000" data-max="50000">약 63만~116만</td><td>4.5억<small>15건</small></td><td>–</td><td class="l"><span class="rk r-high">위험 매물 4</span><span class="rk r-mid">주의 매물 22</span><span class="rk r-mid" title="지역주택조합 사업(센트럴시티 서희스타힐스 지역주택조합)
@@ -23765,8 +23789,114 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
   document.getElementById('qNext').addEventListener('click',function(){close();step(1);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
   document.addEventListener('click',function(e){if(!list.hidden&&!e.target.closest('#qnav'))close();});
-  var byName={};items.forEach(function(it){byName[it.name.replace(/\s+/g,'')]=it;});
+  window.__qnavSort=function(){items.sort(function(a,b){return (a.sec.compareDocumentPosition(b.sec)&4)?-1:1;});};var byName={};items.forEach(function(it){byName[it.name.replace(/\s+/g,'')]=it;});
   [].forEach.call(document.querySelectorAll('#overview table tr, #risk-summary table tr, #trend-summary table tr'),function(tr){var c=tr.children[0];if(!c)return;c=c.querySelector('.nm')||c;var it=byName[c.textContent.replace(/\s+/g,'')];if(!it)return;var a=document.createElement('a');a.className='jump';a.href='#'+it.el.id;a.title=it.name+' 매물로 이동';while(c.firstChild)a.appendChild(c.firstChild);c.appendChild(a);a.addEventListener('click',function(e){e.preventDefault();go(it);});});
+})();
+</script>
+<script id="vpJs">
+(function(){
+  var bar=document.querySelector('.filters'),ov=document.querySelector('#overview table');
+  if(!bar||!ov)return;
+  var J=/전세/.test((document.querySelector('.tabs a[aria-current]')||{}).textContent||'');
+  var now=new Date(),nowM=now.getFullYear()*12+now.getMonth()+1;
+  function num(t){var m=String(t).replace(/,/g,'').match(/-?[\d.]+/);return m?+m[0]:null;}
+  function mins(t){var h=t.match(/(\d+)시간/),m=t.match(/(\d+)분/);return (h||m)?(h?+h[1]*60:0)+(m?+m[1]:0):null;}
+  var ths=[].slice.call(ov.tHead.rows[0].cells),col={};
+  ths.forEach(function(th,i){col[th.textContent.trim()]=i;});
+  var tb=ov.tBodies[0];
+  var comps=[].slice.call(tb.rows).map(function(tr,i){
+    var a=tr.querySelector('a.jump'),h2=a?document.getElementById(a.getAttribute('href').slice(1)):null,sec=h2?h2.closest('section'):null;
+    if(!sec)return null;
+    var c=tr.cells,cell=function(n){return col[n]!=null&&c[col[n]]?c[col[n]].textContent:'';};
+    var ag=cell('연식'),am=ag.match(/(\d{4})년 (\d+)월/),dist=cell('서영대까지'),pr=tr.querySelector('.js-payr');
+    var drive=(dist.match(/차로 (\d+)분/)||[])[1],walk=(dist.match(/도보 ([^·]*)/)||[])[1];
+    var cards=[].slice.call(sec.querySelectorAll('.card')).map(function(el,k){var fl=(el.dataset.cap||'').match(/ (\d+)층/);return {el:el,i:k,price:+el.dataset.price||null,floor:fl?+fl[1]:null};});
+    return {i:i,row:tr,sec:sec,cards:cards,name:(a.textContent||'').trim(),
+      age:am?nowM-(+am[1]*12+ +am[2]):null,drive:drive?+drive:null,walk:walk?mins(walk):null,
+      count:num(cell('매물')),min:pr?+pr.dataset.min:null,
+      deal:num(cell(J?'전세 실거래 중위':'2026년 실거래 중위')),deal2:num(cell('매매 실거래 중위')),
+      drop:num(cell('고점 대비')),ratio:num(cell('전세가율'))};
+  }).filter(Boolean);
+  if(!comps.length)return;
+  var par=comps[0].sec.parentNode,last=comps.reduce(function(a,b){return (a.sec.compareDocumentPosition(b.sec)&4)?b:a;}),anchor=last.sec.nextSibling;
+
+  var S={csort:'',cdir:1,dist:'',age:'',max:'',lsort:''};
+  var CS=[['','기본 순서'],['drive:1','서영대에서 가까운 순'],['age:1','새 아파트 순'],['age:-1','오래된 순'],['count:-1','매물 많은 순'],['min:1','최저가 낮은 순']].concat(J?[['ratio:1','전세가율 낮은 순']]:[['drop:1','고점 대비 많이 내린 순']]);
+  var DS=[['','상관없음'],['w20','걸어서 20분 이내'],['w30','걸어서 30분 이내'],['d5','차로 5분 이내'],['d8','차로 8분 이내']];
+  var AS=[['','상관없음'],['n3','3년 이내 (신축)'],['n5','5년 이내'],['o6','6년 이상'],['built','입주 전 단지 빼기']];
+  var MS=J?[['','상관없음'],['25000','2억 5천 이하'],['30000','3억 이하'],['35000','3억 5천 이하']]:[['','상관없음'],['35000','3억 5천 이하'],['40000','4억 이하'],['45000','4억 5천 이하']];
+  var LS=[['','기본 순서'],['p1','가격 낮은 순'],['p-1','가격 높은 순'],['f-1','높은 층부터'],['f1','낮은 층부터']];
+  function sel(id,label,opts){return '<label>'+label+'<select id="'+id+'">'+opts.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join('')+'</select></label>';}
+  var vp=document.createElement('div');vp.id='vp';vp.hidden=true;vp.setAttribute('role','dialog');vp.setAttribute('aria-label','정렬·필터');
+  vp.innerHTML='<h3>단지</h3><div class="vg">'+sel('vpCs','단지 순서',CS)+sel('vpDist','서영대까지',DS)+sel('vpAge','연식',AS)+'</div><h3>매물</h3><div class="vg">'+sel('vpMax',J?'보증금':'가격',MS)+sel('vpLs','매물 순서',LS)+'</div><div class="vf"><output id="vpOut"></output><button type="button" id="vpReset">처음으로</button><button type="button" class="pri" id="vpClose">닫기</button></div>';
+  document.body.appendChild(vp);
+  var btn=document.createElement('button');btn.type='button';btn.className='vpbtn';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','vp');bar.insertBefore(btn,bar.firstChild);
+  var state=document.createElement('p');state.id='vpState';state.hidden=true;bar.parentNode.insertBefore(state,bar.nextSibling);
+  var empty=document.createElement('p');empty.id='vpEmpty';empty.hidden=true;empty.textContent='조건에 맞는 매물이 없습니다. 위의 "정렬·필터"에서 조건을 풀어 보세요.';par.insertBefore(empty,comps[0].sec);
+  var $=function(id){return document.getElementById(id);};
+
+  function passC(c){
+    var d=S.dist,a=S.age;
+    if(d==='w20'&&!(c.walk!=null&&c.walk<=20))return false;
+    if(d==='w30'&&!(c.walk!=null&&c.walk<=30))return false;
+    if(d==='d5'&&!(c.drive!=null&&c.drive<=5))return false;
+    if(d==='d8'&&!(c.drive!=null&&c.drive<=8))return false;
+    if(a==='n3'&&!(c.age!=null&&c.age<36))return false;
+    if(a==='n5'&&!(c.age!=null&&c.age<72))return false;
+    if(a==='o6'&&!(c.age!=null&&c.age>=72))return false;
+    if(a==='built'&&!(c.age!=null&&c.age>=0))return false;
+    return true;
+  }
+  function cmp(k,dir){return function(a,b){var x=a[k],y=b[k];if(x==null&&y==null)return a.i-b.i;if(x==null)return 1;if(y==null)return -1;if(typeof x==='string')return dir*x.localeCompare(y,'ko')||a.i-b.i;if(x===y){if(k==='drive'){var p=a.walk==null?1e9:a.walk,q=b.walk==null?1e9:b.walk;if(p!==q)return dir*(p-q);}return a.i-b.i;}return dir*(x-y);};}
+  function order(){
+    var list=comps.slice();
+    if(S.csort)list.sort(cmp(S.csort,S.cdir));
+    list.forEach(function(c){tb.appendChild(c.row);par.insertBefore(c.sec,anchor);});
+    if(window.__qnavSort)window.__qnavSort();
+    ths.forEach(function(th){if(th.dataset.k)th.setAttribute('aria-sort',th.dataset.k===S.csort?(S.cdir>0?'ascending':'descending'):'none');});
+  }
+  function orderCards(){
+    var k=S.lsort?(S.lsort.charAt(0)==='p'?'price':'floor'):'i',dir=S.lsort?+S.lsort.slice(1):1;
+    comps.forEach(function(c){if(c.cards.length<2)return;var box=c.cards[0].el.parentNode;c.cards.slice().sort(cmp(k,dir)).forEach(function(x){box.appendChild(x.el);});});
+  }
+  function apply(){
+    var on=bar.querySelector('button[data-f][aria-pressed="true"]'),f=on?on.dataset.f:'all',max=S.max?+S.max:0,nc=0,ns=0;
+    comps.forEach(function(c){
+      var ok=passC(c),any=false;
+      c.cards.forEach(function(x){var v=ok&&(f==='all'||x.el.dataset[f]==='1')&&(!max||(x.price!=null&&x.price<=max));x.el.hidden=!v;if(v){any=true;nc++;}});
+      c.sec.hidden=!any;c.row.hidden=!any;if(any)ns++;
+    });
+    var parts=[];
+    [['vpCs',S.csort],['vpDist',S.dist],['vpAge',S.age],['vpMax',S.max],['vpLs',S.lsort]].forEach(function(p){if(!p[1])return;var s=$(p[0]),o=s.options[s.selectedIndex];parts.push((p[0]==='vpMax'?(J?'보증금 ':'가격 '):p[0]==='vpDist'?'서영대 ':'')+(o&&o.value?o.textContent:'표 머리글 정렬'));});
+    var txt='단지 '+ns+'곳 · 매물 '+nc.toLocaleString('ko-KR')+'건';
+    $('vpOut').textContent=txt+' 보는 중';
+    btn.textContent='정렬·필터'+(parts.length?' '+parts.length:'')+' ▾';
+    state.hidden=!parts.length;
+    if(parts.length){state.textContent=parts.join(' · ')+' — '+txt;var r=document.createElement('button');r.type='button';r.textContent='처음으로';r.addEventListener('click',reset);state.appendChild(r);}
+    empty.hidden=nc>0;
+  }
+  function syncSel(){var v=S.csort?S.csort+':'+S.cdir:'',s=$('vpCs'),hit=false;[].forEach.call(s.options,function(o){if(o.value===v)hit=true;});var x=s.querySelector('option[data-x]');if(!hit){if(!x){x=document.createElement('option');x.dataset.x='1';x.value='x';x.textContent='표 머리글로 정렬함';s.appendChild(x);}s.value='x';}else{if(x)x.remove();s.value=v;}}
+  function reset(){S={csort:'',cdir:1,dist:'',age:'',max:'',lsort:''};['vpDist','vpAge','vpMax','vpLs'].forEach(function(id){$(id).value='';});syncSel();order();orderCards();apply();}
+  $('vpCs').addEventListener('change',function(e){var v=e.target.value.split(':');if(v[0]==='x')return;S.csort=v[0]||'';S.cdir=+v[1]||1;syncSel();order();apply();});
+  $('vpDist').addEventListener('change',function(e){S.dist=e.target.value;apply();});
+  $('vpAge').addEventListener('change',function(e){S.age=e.target.value;apply();});
+  $('vpMax').addEventListener('change',function(e){S.max=e.target.value;apply();});
+  $('vpLs').addEventListener('change',function(e){S.lsort=e.target.value;orderCards();apply();});
+  $('vpReset').addEventListener('click',reset);
+  function place(){var r=bar.getBoundingClientRect();vp.style.top=Math.max(8,Math.min(r.bottom+6,window.innerHeight-120))+'px';}
+  function close(){vp.hidden=true;btn.setAttribute('aria-expanded','false');}
+  function open(){place();vp.hidden=false;btn.setAttribute('aria-expanded','true');}
+  btn.addEventListener('click',function(e){e.stopPropagation();vp.hidden?open():close();});
+  $('vpClose').addEventListener('click',close);
+  document.addEventListener('click',function(e){if(!vp.hidden&&!e.target.closest('#vp')&&e.target!==btn)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  window.addEventListener('scroll',function(){if(!vp.hidden)place();},{passive:true});
+  [].forEach.call(bar.querySelectorAll('button[data-f]'),function(b){b.addEventListener('click',apply);});
+  var KEY={'단지':'name','연식':'age','서영대까지':'drive','매물':'count','호가':'min','보증금':'min','2026년 실거래 중위':'deal','전세 실거래 중위':'deal','매매 실거래 중위':'deal2','고점 대비':'drop','전세가율':'ratio'};
+  ths.forEach(function(th){var k=KEY[th.textContent.trim()];if(!k)return;th.dataset.k=k;th.classList.add('srt');th.tabIndex=0;th.setAttribute('aria-sort','none');th.title='누르면 이 기준으로 정렬';
+    var go=function(){var first=(k==='count'||k==='deal'||k==='deal2')?-1:1;if(S.csort===k)S.cdir=-S.cdir;else{S.csort=k;S.cdir=first;}syncSel();order();apply();};
+    th.addEventListener('click',go);th.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
+  apply();
 })();
 </script>
 </body></html>
