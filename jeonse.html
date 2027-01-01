@@ -180,6 +180,8 @@ h2.flash{animation:qflash 1.2s ease-out}
 @media (max-width:560px){.qnav{right:8px;bottom:8px}.qnav button{padding:8px 11px;font-size:13px}}
 @media print{.qnav{display:none}}
 @media (max-width:760px){.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.filters button{flex:0 0 auto}}
+.qnav a.qsw{font-size:14px;font-weight:700;padding:9px 14px;border-radius:999px;background:var(--accent);color:var(--bg);text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+@media (max-width:560px){.qnav a.qsw{font-size:13px;padding:8px 12px}}
 </style></head><body><main>
 <nav class="tabs" aria-label="매매·전세 전환"><a href="./">매매 <small>3억~5억</small></a><a href="jeonse.html" aria-current="page">전세 <small>2억~3억대</small></a></nav>
 <h1>광주 운암동·인근 전세 매물 사진 정리</h1>
@@ -4117,6 +4119,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 })();
 </script><nav class="qnav" id="qnav" aria-label="빠른 이동">
 <div class="qlist" id="qlist" hidden></div>
+<a class="qsw" href="./">매매 매물 보기 →</a>
 <div class="row"><button type="button" id="qMenu" aria-expanded="false" aria-controls="qlist">☰ 단지 목록</button><button type="button" id="qPrev" aria-label="이전 단지로">‹ 이전</button><button type="button" id="qNext" aria-label="다음 단지로">다음 ›</button><button type="button" id="qTop">↑ 맨 위</button></div>
 </nav>
 <script>
