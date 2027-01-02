@@ -273,8 +273,10 @@ h2.flash{animation:qflash 1.2s ease-out}
 .tt.ov td.l .rk{display:block;width:max-content;margin:0 0 3px;white-space:nowrap}
 .tt.ov td.l .rk:last-child{margin-bottom:0}
 @media (max-width:900px){.tt.ov tbody th,.tt.ov thead th:first-child{position:sticky;left:0;z-index:1;background:var(--card);box-shadow:1px 0 0 var(--line)}.tt.ov tbody th{width:128px;min-width:112px}}
+/*tabs3*/.qnav .qsws{display:flex;gap:6px}
+@media (max-width:560px){.tabs{width:100%}.tabs a{flex:1 1 0;justify-content:center;flex-direction:column;align-items:center;gap:1px;padding:8px 4px;font-size:15px;white-space:nowrap}.tabs a small{font-size:11.5px}}
 </style></head><body><main>
-<nav class="tabs" aria-label="매매·전세 전환"><a href="./" aria-current="page">매매 <small>3억~5억</small></a><a href="jeonse.html">전세 <small>2억~3억대</small></a></nav>
+<nav class="tabs" aria-label="매매·전세·큰 평형 전환"><a href="./" aria-current="page">매매 <small>3억~5억</small></a><a href="jeonse.html">전세 <small>2억~3억대</small></a><a href="big.html">큰 평형 <small>전용 30평+</small></a></nav>
 <h1>광주 운암동·인근 매매 매물 사진·시세 정리</h1>
 <p class="lead">매매 3억~5억 · 전용 22~26평(74~86㎡ · 공급 30~34평형) · 준공 8년 이내(2019년 이후) 단지 · 운암동 주변과 회사 주변(직선 약 4km) · 2027-01-02 조회 · 총 1972건 (여러 사이트에 올라온 2509건에서 같은 집을 한 장으로 묶음 · 직방 531 · 다방 199 · 한방 1600 · 사랑방 101 · KB부동산 36)</p>
 <p class="lead">같은 집으로 본 기준: 같은 단지 · 같은 동 · 같은 층 · 같은 면적(1㎡ 이내) · 같은 가격. 층이나 동이 다르면 다른 집으로 두고, 입주 가능일이 45일 넘게 다르면 묶지 않았습니다. 묶인 카드에는 올라온 사이트가 모두 표시되고, 사이트별 링크가 함께 있습니다. 동·층은 같은데 가격만 다른 매물은 묶지 않고 "같은 동·층 다른 호가"로 표시했습니다.</p>
@@ -31967,7 +31969,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 })();
 </script><nav class="qnav" id="qnav" aria-label="빠른 이동">
 <div class="qlist" id="qlist" hidden></div>
-<a class="qsw" href="jeonse.html">전세 매물 보기 →</a>
+<div class="qsws"><a class="qsw" href="jeonse.html">전세 →</a><a class="qsw" href="big.html">큰 평형 →</a></div>
 <div class="row"><button type="button" id="qMenu" aria-expanded="false" aria-controls="qlist">☰ 단지 목록</button><button type="button" id="qPrev" aria-label="이전 단지로">‹ 이전</button><button type="button" id="qNext" aria-label="다음 단지로">다음 ›</button><button type="button" id="qTop">↑ 맨 위</button></div>
 </nav>
 <script>
